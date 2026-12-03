@@ -7,8 +7,9 @@
 //! phase is meant to depend on this crate unchanged, which is why the names here
 //! speak of *media* and *samples* rather than of podcasts or voice.
 //!
-//! The audio clean-up pipeline that composes these primitives lives in
-//! `opsovox-audio-engine`; the command line tool lives in `opsovox-audio-cli`.
+//! This crate is standalone: the products that compose these primitives live in
+//! their own repositories. The audio clean-up pipeline is `opsovox-audio-engine`
+//! and its command line tool is `opsovox-audio-cli`, both in `opsovox-audio`.
 //!
 //! # Example
 //!

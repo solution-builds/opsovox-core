@@ -3,18 +3,22 @@ name = "opsovox-core"
 description = "Format-agnostic media primitives for Opsovox: decoding, loudness measurement (ITU-R BS.1770), noise profiling, STFT and filter primitives."
 keywords = ["audio", "media", "loudness", "lufs", "dsp"]
 categories = ["multimedia::audio"]
-version.workspace = true
-edition.workspace = true
-rust-version.workspace = true
-license.workspace = true
-authors.workspace = true
-repository.workspace = true
-homepage.workspace = true
-readme.workspace = true
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+license = "MIT OR Apache-2.0"
+authors = ["Emmanuel Ayinde"]
+repository = "https://github.com/solution-builds/opsovox-core"
+homepage = "https://github.com/solution-builds/opsovox-core"
+readme = "README.md"
 
 [dependencies]
-symphonia = { workspace = true }
-hound = { workspace = true }
-rubato = { workspace = true }
-rustfft = { workspace = true }
-thiserror = { workspace = true }
+symphonia = { version = "0.6", default-features = false, features = ["wav", "pcm", "mp3", "aac", "isomp4", "flac", "ogg", "vorbis"] }
+hound = "3.5"
+rubato = "5"
+rustfft = "6"
+thiserror = "2"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
